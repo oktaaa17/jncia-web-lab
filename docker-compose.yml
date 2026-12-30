@@ -1,0 +1,38 @@
+# JNCIA Web Lab — Self-Hosted Docker Compose Stack
+# Works with Docker Compose CLI, Portainer Stacks, Dokploy, and Coolify.
+# Copyright (c) 2026 oktanetflow.vercel.app — MIT License
+
+services:
+  jncia-web-lab:
+    image: ${IMAGE_NAME:-ghcr.io/dimas-oktavian17/jncia-web-lab}:${IMAGE_TAG:-latest}
+    # Uncomment to build locally from source instead of pulling prebuilt image:
+    # build:
+    #   context: .
+    container_name: jncia-web-lab
+    restart: unless-stopped
+    ports:
+      - "${PORT:-8080}:8080"
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,mode=1777,size=16m
+      - /var/cache/nginx:rw,noexec,nosuid,mode=1777,size=16m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    deploy:
+      resources:
+        limits:
+          cpus: "0.50"
+          memory: 64M
+        reservations:
+          memory: 16M
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/healthz"]
+      interval: 30s
+      timeout: 3s
+      start_period: 5s
+      retries: 3
+    labels:
+      org.opencontainers.image.vendor: "oktanetflow.vercel.app"
+      org.opencontainers.image.url: "https://oktanetflow.vercel.app"

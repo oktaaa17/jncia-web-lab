@@ -1,0 +1,48 @@
+{
+  "name": "jncia-web-lab",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Lightweight self-hostable browser-based Junos OS (JNCIA / JN0-106) network lab simulator with xterm.js CLI, OSPFv2, BGP, RSTP, LACP, VLANs, VRFs, and automated lab grading.",
+  "author": "oktanetflow.vercel.app (https://oktanetflow.vercel.app)",
+  "license": "MIT",
+  "homepage": "https://oktanetflow.vercel.app",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Dimas-oktavian17/jncia-web-lab.git"
+  },
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "check:bundle": "node scripts/check-bundle.mjs",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "@xterm/addon-fit": "^0.11.0",
+    "@xterm/xterm": "^6.0.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "@vitest/coverage-v8": "^5.1.2",
+    "eslint": "^10.17.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.8",
+    "globals": "^17.15.1",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.77.0",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
+  }
+}
